@@ -309,6 +309,13 @@
     (= (fact 10)
        (ALEXANDRIA:FACTORIAL 10))))
 
+(deftest test-while
+  (let [n (atom 0)]
+    (while (< @n 3)
+      (swap! n inc))
+    (is (= 3 @n)))
+  (is (false? (CL:IF (CL:MACRO-FUNCTION 'ITERATE:WHILE) true false))))
+
 (def ^{:dynamic true :private true} foo* 0)
 (defn ^:private get-foo [] foo*)
 
